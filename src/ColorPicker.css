@@ -1,0 +1,260 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.control {
+  flex: 1
+}
+
+.color-picker-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background-color 0.15s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', sans-serif;
+}
+
+.color-picker {
+  background: white;
+  border-radius: 16px;
+  width: 428px;
+  max-width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Saturation/Value Box */
+.saturation-box {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 20px;
+  cursor: crosshair;
+  overflow: hidden;
+  user-select: none;
+}
+
+.saturation-white {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #fff, transparent);
+}
+
+.saturation-black {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent, #000);
+}
+
+.saturation-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Controls - Eyedropper, Hue Slider, and Swatches in one row */
+.controls {
+  display: flex;
+  padding: 0 24px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.eyedropper-button {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+  border: 1px solid gray;
+}
+
+.eyedropper-button:hover {
+  transform: scale(1.05);
+}
+
+.eyedropper-button:active {
+  transform: scale(0.95);
+}
+
+
+/* Hue Slider */
+.hue-slider {
+  margin-bottom: 12px;
+  position: relative;
+  flex: 1;
+  min-width: 150px;
+  height: 24px;
+  border-radius: 10px;
+  background: linear-gradient(to right,
+    #FF0000 0%,
+    #FFFF00 17%,
+    #00FF00 33%,
+    #00FFFF 50%,
+    #0000FF 67%,
+    #FF00FF 83%,
+    #FF0000 100%
+  );
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid #ddd;
+}
+
+.hue-handle {
+  position: absolute;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  border: 3px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px 1px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Swatches */
+.swatches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #E5E5E5;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+  border-color: #999;
+}
+
+.swatch:active {
+  transform: scale(0.95);
+}
+
+/* Color Values */
+.color-values {
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+}
+
+.value-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.value-item.rgb-group {
+  flex: 1;
+}
+
+.rgb-labels {
+  display: flex;
+  gap: 0;
+}
+
+.rgb-labels .value-label {
+  flex: 1;
+  text-align: left;
+  margin-left: 2px;
+}
+
+.value-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.5px;
+}
+
+.value-box {
+  border: 2px solid #E5E5E5;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  user-select: all;
+}
+
+.rgb-container {
+  display: flex;
+  border: 2px solid #E5E5E5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rgb-item {
+  flex: 1;
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  user-select: all;
+  border-right: 1px solid #E5E5E5;
+}
+
+.rgb-item:last-child {
+  border-right: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .color-picker {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .saturation-box {
+    height: 280px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .swatches {
+    gap: 6px;
+  }
+
+  .swatch {
+    width: 32px;
+    height: 32px;
+  }
+
+  .color-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
